@@ -8,7 +8,7 @@ import numpy as np
 def test_round_trip_efficiency():
     energy_in_mwh = 100.0
     energy_out_mwh = 92.4
-    assert (energy_out_mwh / energy_in_mwh) * 100.0 == 92.4
+    assert round((energy_out_mwh / energy_in_mwh) * 100.0, 2) == 92.4
 
 def test_mape_bound():
     actual = 500
@@ -20,7 +20,7 @@ def test_mape_bound():
 def test_sla_compliance_bounds():
     compliant = 9400
     total = 10000
-    assert (compliant / total) * 100.0 == 94.0
+    assert round((compliant / total) * 100.0, 2) == 94.0
 
 def test_data_integrity():
     metric_val = 1420.50
